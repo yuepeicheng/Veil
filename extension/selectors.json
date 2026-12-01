@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "containers": [
+    {
+      "name": "title-page-featured",
+      "card": "section[data-testid=\"UserReviews\"] .ipc-list-card",
+      "title": ".ipc-title__text",
+      "body": ".ipc-html-content-inner-div",
+      "verified": "2026-11-28"
+    },
+    {
+      "name": "reviews-page-featured",
+      "card": "[data-testid=\"featured-reviews-shoveler\"] .ipc-list-card",
+      "title": ".ipc-title__text",
+      "body": ".ipc-html-content-inner-div",
+      "verified": "2026-11-28"
+    },
+    {
+      "name": "reviews-page-full-list",
+      "card": "article.user-review-item",
+      "title": ".ipc-title__text",
+      "body": ".ipc-html-content-inner-div",
+      "verified": null
+    }
+  ],
+  "fallback": {
+    "name": "fallback",
+    "card": "[data-testid*=\"review\" i] .ipc-list-card, [data-testid*=\"review\" i] article",
+    "title": ".ipc-title__text",
+    "body": ".ipc-html-content-inner-div"
+  }
+}

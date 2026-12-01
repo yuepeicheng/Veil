@@ -1,0 +1,301 @@
+{
+  "model_version": "lr-20261129-0e2f5844",
+  "top_coefficients": {
+    "spoiler": [
+      {
+        "ngram": "spoilers",
+        "coef": 23.98272
+      },
+      {
+        "ngram": "spoiler",
+        "coef": 21.27428
+      },
+      {
+        "ngram": "dir",
+        "coef": 6.324501
+      },
+      {
+        "ngram": "dies",
+        "coef": 6.221176
+      },
+      {
+        "ngram": "score 10",
+        "coef": 6.059678
+      },
+      {
+        "ngram": "possible spoilers",
+        "coef": 5.416006
+      },
+      {
+        "ngram": "killed",
+        "coef": 4.985676
+      },
+      {
+        "ngram": "ending",
+        "coef": 4.828278
+      },
+      {
+        "ngram": "died",
+        "coef": 4.535297
+      },
+      {
+        "ngram": "spoilers ahead",
+        "coef": 4.314994
+      },
+      {
+        "ngram": "death",
+        "coef": 4.153506
+      },
+      {
+        "ngram": "in",
+        "coef": 3.988624
+      },
+      {
+        "ngram": "scene",
+        "coef": 3.977763
+      },
+      {
+        "ngram": "spoiler alert",
+        "coef": 3.964304
+      },
+      {
+        "ngram": "his",
+        "coef": 3.806717
+      },
+      {
+        "ngram": "when",
+        "coef": 3.80406
+      },
+      {
+        "ngram": "minor spoilers",
+        "coef": 3.763348
+      },
+      {
+        "ngram": "with",
+        "coef": 3.731969
+      },
+      {
+        "ngram": "to",
+        "coef": 3.720029
+      },
+      {
+        "ngram": "warning",
+        "coef": 3.696399
+      },
+      {
+        "ngram": "alert",
+        "coef": 3.668989
+      },
+      {
+        "ngram": "and",
+        "coef": 3.662254
+      },
+      {
+        "ngram": "killing",
+        "coef": 3.583675
+      },
+      {
+        "ngram": "he",
+        "coef": 3.572658
+      },
+      {
+        "ngram": "also starring",
+        "coef": 3.425833
+      },
+      {
+        "ngram": "die",
+        "coef": 3.414964
+      },
+      {
+        "ngram": "possible spoiler",
+        "coef": 3.318457
+      },
+      {
+        "ngram": "her",
+        "coef": 3.234207
+      },
+      {
+        "ngram": "happy ending",
+        "coef": 3.166281
+      },
+      {
+        "ngram": "kills",
+        "coef": 3.129073
+      }
+    ],
+    "not_spoiler": [
+      {
+        "ngram": "no spoilers",
+        "coef": -8.640283
+      },
+      {
+        "ngram": "rating out",
+        "coef": -3.809026
+      },
+      {
+        "ngram": "any spoilers",
+        "coef": -3.544095
+      },
+      {
+        "ngram": "grade",
+        "coef": -3.496961
+      },
+      {
+        "ngram": "title brazil",
+        "coef": -3.452947
+      },
+      {
+        "ngram": "cliches",
+        "coef": -3.425183
+      },
+      {
+        "ngram": "likeable",
+        "coef": -3.405081
+      },
+      {
+        "ngram": "cliche",
+        "coef": -3.282576
+      },
+      {
+        "ngram": "spoiler free",
+        "coef": -3.279576
+      },
+      {
+        "ngram": "movie",
+        "coef": -3.06886
+      },
+      {
+        "ngram": "blogspot",
+        "coef": -2.750392
+      },
+      {
+        "ngram": "definately",
+        "coef": -2.730963
+      },
+      {
+        "ngram": "greetings",
+        "coef": -2.67072
+      },
+      {
+        "ngram": "vote is",
+        "coef": -2.640501
+      },
+      {
+        "ngram": "cliched",
+        "coef": -2.634419
+      },
+      {
+        "ngram": "alot",
+        "coef": -2.606591
+      },
+      {
+        "ngram": "bethany cox",
+        "coef": -2.530727
+      },
+      {
+        "ngram": "without giving",
+        "coef": -2.522546
+      },
+      {
+        "ngram": "10 bethany",
+        "coef": -2.443854
+      },
+      {
+        "ngram": "http",
+        "coef": -2.425091
+      },
+      {
+        "ngram": "bethany",
+        "coef": -2.388248
+      },
+      {
+        "ngram": "stars out",
+        "coef": -2.329897
+      },
+      {
+        "ngram": "com",
+        "coef": -2.220047
+      },
+      {
+        "ngram": "compelling",
+        "coef": -2.190098
+      },
+      {
+        "ngram": "filmmaking",
+        "coef": -2.154591
+      },
+      {
+        "ngram": "superb",
+        "coef": -2.140008
+      },
+      {
+        "ngram": "on video",
+        "coef": -2.102871
+      },
+      {
+        "ngram": "anything away",
+        "coef": -2.100845
+      },
+      {
+        "ngram": "the kind",
+        "coef": -2.036199
+      },
+      {
+        "ngram": "this",
+        "coef": -1.985186
+      }
+    ]
+  },
+  "lr_vs_xgb_shap": {
+    "n_test_reviews": 1000,
+    "top_k": 50,
+    "global_overlap_at_k": 0.64,
+    "spearman_on_union_of_top_k": 0.09317860823758443,
+    "per_review_top3_overlap_mean": 0.32633333333333325,
+    "per_review_reviews_compared": 1000,
+    "lr_top_by_mean_abs_contribution": [
+      "and",
+      "to",
+      "in",
+      "of",
+      "the",
+      "movie",
+      "with",
+      "is",
+      "his",
+      "that",
+      "of the",
+      "he",
+      "this",
+      "for",
+      "it",
+      "spoiler",
+      "when",
+      "as",
+      "in the",
+      "spoilers"
+    ],
+    "xgb_top_by_mean_abs_shap": [
+      "he",
+      "spoilers",
+      "spoiler",
+      "they",
+      "her",
+      "him",
+      "scene",
+      "when",
+      "his",
+      "in the",
+      "ending",
+      "end",
+      "then",
+      "it",
+      "why",
+      "the end",
+      "its",
+      "was",
+      "she",
+      "killed"
+    ]
+  }
+}

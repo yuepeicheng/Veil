@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Veil",
+  "version": "0.1.0",
+  "description": "Blurs likely spoilers in IMDb user reviews with an on-device classifier. Review text stays in your browser.",
+  "permissions": ["storage"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.imdb.com/title/*", "https://m.imdb.com/title/*"],
+      "run_at": "document_start",
+      "js": ["content.js"],
+      "css": ["content.css"]
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Veil",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

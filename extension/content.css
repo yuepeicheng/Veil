@@ -1,0 +1,104 @@
+/* Veil content styles. Every selector is scoped to veil-* classes or
+   data-veil-* attributes so IMDb's own styles are untouched. The early
+   "hide before read" rule for unprocessed cards is generated from
+   selectors.json by content.js (style.veil-pending-style). */
+
+.veil-card[data-veil-state="pending"] .veil-target,
+.veil-card[data-veil-state="blurred"] .veil-target {
+  filter: blur(6px) !important;
+  user-select: none !important;
+  pointer-events: none !important;
+}
+
+.veil-card[data-veil-state="blurred"] {
+  position: relative !important;
+}
+
+.veil-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  border-radius: inherit;
+  background: rgba(255, 255, 255, 0.55);
+  color: #1f1f1f;
+  font: 600 14px/1.3 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  text-align: center;
+  cursor: default;
+}
+
+.veil-label {
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.veil-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin-top: 8px;
+  color: #4b4b4b;
+  font: 12px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  cursor: default;
+}
+
+.veil-flagged {
+  font-style: italic;
+}
+
+.veil-btn {
+  appearance: none;
+  margin: 0;
+  padding: 6px 14px;
+  border: 1px solid #3730a3;
+  border-radius: 6px;
+  background: #4338ca;
+  color: #ffffff;
+  font: 600 13px/1.2 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  cursor: pointer;
+}
+
+.veil-btn:hover {
+  background: #3730a3;
+}
+
+.veil-btn:focus {
+  outline: none;
+}
+
+.veil-btn:focus-visible {
+  outline: 3px solid #f5c518;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #1f1f1f;
+}
+
+.veil-btn--small {
+  padding: 2px 8px;
+  border-color: #9ca3af;
+  background: #ffffff;
+  color: #3730a3;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.veil-btn--small:hover {
+  background: #eef2ff;
+}
+
+.veil-thanks {
+  color: #166534;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .veil-btn {
+    transition: background-color 0.1s ease-in-out;
+  }
+}

@@ -1,0 +1,398 @@
+{
+ "tokenizer": "veil-tok-v1",
+ "cases": [
+  {
+   "title": "",
+   "body": "He DIES at the end!",
+   "text": "\nHe DIES at the end!",
+   "tokens": [
+    "he",
+    "dies",
+    "at",
+    "the",
+    "end"
+   ],
+   "ngrams": [
+    "he",
+    "dies",
+    "at",
+    "the",
+    "end",
+    "he dies",
+    "dies at",
+    "at the",
+    "the end"
+   ]
+  },
+  {
+   "title": "Twist",
+   "body": "Don't watch: Bruce Willis is dead",
+   "text": "Twist\nDon't watch: Bruce Willis is dead",
+   "tokens": [
+    "twist",
+    "dont",
+    "watch",
+    "bruce",
+    "willis",
+    "is",
+    "dead"
+   ],
+   "ngrams": [
+    "twist",
+    "dont",
+    "watch",
+    "bruce",
+    "willis",
+    "is",
+    "dead",
+    "twist dont",
+    "dont watch",
+    "watch bruce",
+    "bruce willis",
+    "willis is",
+    "is dead"
+   ]
+  },
+  {
+   "title": "",
+   "body": "Café 2 the 10th",
+   "text": "\nCafé 2 the 10th",
+   "tokens": [
+    "caf",
+    "the",
+    "10th"
+   ],
+   "ngrams": [
+    "caf",
+    "the",
+    "10th",
+    "caf the",
+    "the 10th"
+   ]
+  },
+  {
+   "title": "",
+   "body": "a I x",
+   "text": "\na I x",
+   "tokens": [],
+   "ngrams": []
+  },
+  {
+   "title": "",
+   "body": "",
+   "text": "\n",
+   "tokens": [],
+   "ngrams": []
+  },
+  {
+   "title": "Title Only",
+   "body": "",
+   "text": "Title Only\n",
+   "tokens": [
+    "title",
+    "only"
+   ],
+   "ngrams": [
+    "title",
+    "only",
+    "title only"
+   ]
+  },
+  {
+   "title": "",
+   "body": "Andy’s escape... through the SEWER pipe",
+   "text": "\nAndy’s escape... through the SEWER pipe",
+   "tokens": [
+    "andys",
+    "escape",
+    "through",
+    "the",
+    "sewer",
+    "pipe"
+   ],
+   "ngrams": [
+    "andys",
+    "escape",
+    "through",
+    "the",
+    "sewer",
+    "pipe",
+    "andys escape",
+    "escape through",
+    "through the",
+    "the sewer",
+    "sewer pipe"
+   ]
+  },
+  {
+   "title": "",
+   "body": "rock'n'roll -- it's the 1990s; 4:3 aspect",
+   "text": "\nrock'n'roll -- it's the 1990s; 4:3 aspect",
+   "tokens": [
+    "rocknroll",
+    "its",
+    "the",
+    "1990s",
+    "aspect"
+   ],
+   "ngrams": [
+    "rocknroll",
+    "its",
+    "the",
+    "1990s",
+    "aspect",
+    "rocknroll its",
+    "its the",
+    "the 1990s",
+    "1990s aspect"
+   ]
+  },
+  {
+   "title": "",
+   "body": "ÀÉÎÕÜ àéîõü ß ﬁ İstanbul Ωmega",
+   "text": "\nÀÉÎÕÜ àéîõü ß ﬁ İstanbul Ωmega",
+   "tokens": [
+    "stanbul",
+    "mega"
+   ],
+   "ngrams": [
+    "stanbul",
+    "mega",
+    "stanbul mega"
+   ]
+  },
+  {
+   "title": "",
+   "body": "emoji 🎬🍿 spoilers 😱 here",
+   "text": "\nemoji 🎬🍿 spoilers 😱 here",
+   "tokens": [
+    "emoji",
+    "spoilers",
+    "here"
+   ],
+   "ngrams": [
+    "emoji",
+    "spoilers",
+    "here",
+    "emoji spoilers",
+    "spoilers here"
+   ]
+  },
+  {
+   "title": "",
+   "body": "tabs\tand\nnewlines\r\nand nbsp em-space",
+   "text": "\ntabs\tand\nnewlines\r\nand nbsp em-space",
+   "tokens": [
+    "tabs",
+    "and",
+    "newlines",
+    "and",
+    "nbsp",
+    "em",
+    "space"
+   ],
+   "ngrams": [
+    "tabs",
+    "and",
+    "newlines",
+    "and",
+    "nbsp",
+    "em",
+    "space",
+    "tabs and",
+    "and newlines",
+    "newlines and",
+    "and nbsp",
+    "nbsp em",
+    "em space"
+   ]
+  },
+  {
+   "title": "",
+   "body": "under_score snake_case_name hyphen-ated",
+   "text": "\nunder_score snake_case_name hyphen-ated",
+   "tokens": [
+    "under",
+    "score",
+    "snake",
+    "case",
+    "name",
+    "hyphen",
+    "ated"
+   ],
+   "ngrams": [
+    "under",
+    "score",
+    "snake",
+    "case",
+    "name",
+    "hyphen",
+    "ated",
+    "under score",
+    "score snake",
+    "snake case",
+    "case name",
+    "name hyphen",
+    "hyphen ated"
+   ]
+  },
+  {
+   "title": "",
+   "body": "MiXeD CaSe WoRdS AND NUMBERS 007 x2 3d",
+   "text": "\nMiXeD CaSe WoRdS AND NUMBERS 007 x2 3d",
+   "tokens": [
+    "mixed",
+    "case",
+    "words",
+    "and",
+    "numbers",
+    "007",
+    "x2",
+    "3d"
+   ],
+   "ngrams": [
+    "mixed",
+    "case",
+    "words",
+    "and",
+    "numbers",
+    "007",
+    "x2",
+    "3d",
+    "mixed case",
+    "case words",
+    "words and",
+    "and numbers",
+    "numbers 007",
+    "007 x2",
+    "x2 3d"
+   ]
+  },
+  {
+   "title": "",
+   "body": "''''''",
+   "text": "\n''''''",
+   "tokens": [],
+   "ngrams": []
+  },
+  {
+   "title": "",
+   "body": "o'clock O’Neil ’twas",
+   "text": "\no'clock O’Neil ’twas",
+   "tokens": [
+    "oclock",
+    "oneil",
+    "twas"
+   ],
+   "ngrams": [
+    "oclock",
+    "oneil",
+    "twas",
+    "oclock oneil",
+    "oneil twas"
+   ]
+  },
+  {
+   "title": "",
+   "body": "    leading and trailing spaces    ",
+   "text": "\n    leading and trailing spaces    ",
+   "tokens": [
+    "leading",
+    "and",
+    "trailing",
+    "spaces"
+   ],
+   "ngrams": [
+    "leading",
+    "and",
+    "trailing",
+    "spaces",
+    "leading and",
+    "and trailing",
+    "trailing spaces"
+   ]
+  },
+  {
+   "title": "",
+   "body": "<br/><br/>html tags &amp; entities&nbsp;remain text",
+   "text": "\n<br/><br/>html tags &amp; entities&nbsp;remain text",
+   "tokens": [
+    "br",
+    "br",
+    "html",
+    "tags",
+    "amp",
+    "entities",
+    "nbsp",
+    "remain",
+    "text"
+   ],
+   "ngrams": [
+    "br",
+    "br",
+    "html",
+    "tags",
+    "amp",
+    "entities",
+    "nbsp",
+    "remain",
+    "text",
+    "br br",
+    "br html",
+    "html tags",
+    "tags amp",
+    "amp entities",
+    "entities nbsp",
+    "nbsp remain",
+    "remain text"
+   ]
+  },
+  {
+   "title": "",
+   "body": "repeat repeat repeat repeat",
+   "text": "\nrepeat repeat repeat repeat",
+   "tokens": [
+    "repeat",
+    "repeat",
+    "repeat",
+    "repeat"
+   ],
+   "ngrams": [
+    "repeat",
+    "repeat",
+    "repeat",
+    "repeat",
+    "repeat repeat",
+    "repeat repeat",
+    "repeat repeat"
+   ]
+  },
+  {
+   "title": "",
+   "body": "ｆｕｌｌｗｉｄｔｈ ＡＢＣ",
+   "text": "\nｆｕｌｌｗｉｄｔｈ ＡＢＣ",
+   "tokens": [],
+   "ngrams": []
+  },
+  {
+   "title": "",
+   "body": "Kelvin K sign and long s ſ",
+   "text": "\nKelvin K sign and long s ſ",
+   "tokens": [
+    "kelvin",
+    "sign",
+    "and",
+    "long"
+   ],
+   "ngrams": [
+    "kelvin",
+    "sign",
+    "and",
+    "long",
+    "kelvin sign",
+    "sign and",
+    "and long"
+   ]
+  }
+ ]
+}

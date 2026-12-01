@@ -1,0 +1,66 @@
+{
+  "control (golden test reviews)": {
+    "n": 100,
+    "model_version": "lr-20261129-0e2f5844",
+    "psi_alert": 0.2,
+    "signals": {
+      "unseen_rate": {
+        "psi": 0.15023469340808993,
+        "ks_stat": 0.135,
+        "ks_p": 0.056969246390371014,
+        "reference_mean": 0.218383503,
+        "current_mean": 0.23297614916548487,
+        "alert": false
+      },
+      "length_tokens": {
+        "psi": 0.09216551236444728,
+        "ks_stat": 0.10899999999999999,
+        "ks_p": 0.19457058661958146,
+        "reference_mean": 251.8395,
+        "current_mean": 286.75,
+        "alert": false
+      },
+      "score": {
+        "psi": 0.10399572436517238,
+        "ks_stat": 0.13650000000000007,
+        "ks_p": 0.05264650052582911,
+        "reference_mean": 0.430675383,
+        "current_mean": 0.49120529612241876,
+        "alert": false
+      }
+    },
+    "alert": false
+  },
+  "shifted (truncated + 40% junk words)": {
+    "n": 100,
+    "model_version": "lr-20261129-0e2f5844",
+    "psi_alert": 0.2,
+    "signals": {
+      "unseen_rate": {
+        "psi": 8.283089355027482,
+        "ks_stat": 0.9995,
+        "ks_p": 1.2407429419986502e-171,
+        "reference_mean": 0.218383503,
+        "current_mean": 0.6189969066970645,
+        "alert": true
+      },
+      "length_tokens": {
+        "psi": 2.8086497062247737,
+        "ks_stat": 0.589,
+        "ks_p": 8.204774175449558e-32,
+        "reference_mean": 251.8395,
+        "current_mean": 96.17,
+        "alert": true
+      },
+      "score": {
+        "psi": 0.7800774848492685,
+        "ks_stat": 0.362,
+        "ks_p": 1.1664182895610724e-11,
+        "reference_mean": 0.430675383,
+        "current_mean": 0.28012928623090994,
+        "alert": true
+      }
+    },
+    "alert": true
+  }
+}

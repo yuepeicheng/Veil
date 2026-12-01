@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Veil</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <img src="icons/icon48.png" alt="" width="24" height="24" />
+      <h1>Veil</h1>
+    </header>
+
+    <section>
+      <label class="row">
+        <input type="checkbox" id="enabled" checked />
+        <span>Blur likely spoilers on IMDb</span>
+      </label>
+    </section>
+
+    <section>
+      <label for="threshold" class="label">
+        Blur when the spoiler score is at least <output id="threshold-value" for="threshold">…</output>
+      </label>
+      <input type="range" id="threshold" min="0.05" max="0.95" step="0.01" value="0.5" />
+      <div class="row between">
+        <span class="hint" id="threshold-note"></span>
+        <button type="button" id="reset-threshold">Reset to model default</button>
+      </div>
+    </section>
+
+    <section>
+      <label class="row">
+        <input type="checkbox" id="send-feedback" />
+        <span>Send corrections to the Veil server</span>
+      </label>
+      <p class="hint">
+        Off by default. Corrections are only sent when you click a feedback button on a review. When this is off,
+        they are kept in this browser.
+      </p>
+      <label for="api-url" class="label">API URL (https only)</label>
+      <input type="url" id="api-url" placeholder="https://veil.example.org" spellcheck="false" autocomplete="off" />
+      <p class="error" id="api-url-error" role="alert" hidden></p>
+    </section>
+
+    <section class="facts">
+      <dl>
+        <dt>Model</dt>
+        <dd id="model-version">…</dd>
+        <dt>Last batch</dt>
+        <dd id="last-stats">…</dd>
+        <dt>Corrections stored locally</dt>
+        <dd id="queued">…</dd>
+      </dl>
+      <p class="error" id="load-error" role="alert" hidden></p>
+    </section>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

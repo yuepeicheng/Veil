@@ -1,0 +1,58 @@
+{
+  "model": "tfidf_xgboost",
+  "measured_at": "2026-11-29T06:59:53Z",
+  "split": "movie-level (data/splits/movie_split_v1.csv)",
+  "params": {
+    "max_depth": 6,
+    "learning_rate": 0.2,
+    "subsample": 0.8,
+    "colsample_bytree": 0.3,
+    "max_bin": 32,
+    "early_stopping_rounds": 30,
+    "n_estimators_cap": 1000
+  },
+  "best_iteration": 390,
+  "fit_seconds": 4757.0,
+  "threshold_source": "max F1 on validation",
+  "val": {
+    "n": 63193,
+    "positive_rate": 0.2638899878151061,
+    "pr_auc": 0.5790855472751821,
+    "roc_auc": 0.7692411762709097,
+    "threshold": 0.46181559562683105,
+    "f1": 0.548280486636651,
+    "precision": 0.4564194577352472,
+    "recall": 0.686435596066203,
+    "accuracy": 0.7015175731489247,
+    "blur_rate": 0.39687940119949994,
+    "brier": 0.18525435490544936,
+    "ece": 0.16487908523546038
+  },
+  "test": {
+    "n": 54870,
+    "positive_rate": 0.25653362493165666,
+    "pr_auc": 0.597080881104533,
+    "roc_auc": 0.784695167088452,
+    "threshold": 0.46181559562683105,
+    "f1": 0.5561770635168517,
+    "precision": 0.4632265998202715,
+    "recall": 0.6957942597328787,
+    "accuracy": 0.7151266630216876,
+    "blur_rate": 0.3853289593584837,
+    "brier": 0.17800639896973935,
+    "ece": 0.16510596683699347
+  },
+  "model_bytes": 1413557,
+  "python_latency_ms_per_review_incl_tfidf": {
+    "median": 0.3315829671919346,
+    "p95": 0.7153728685807438,
+    "n": 300
+  },
+  "env": {
+    "python": "3.14.6",
+    "sklearn": "1.9.0",
+    "machine": "arm64",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "xgboost": "3.4.1"
+  }
+}

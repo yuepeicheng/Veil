@@ -1,0 +1,41 @@
+{
+  "model": "tfidf_logreg",
+  "measured_at": "2026-11-29T05:18:21Z",
+  "split": "review-level random 80/10/10, seed 42 (CONTRAST ONLY: leaks movies across splits)",
+  "chosen_C": 0.5,
+  "test": {
+    "n": 57335,
+    "positive_rate": 0.2652481032528124,
+    "pr_auc": 0.6024960054931308,
+    "roc_auc": 0.789349655328811,
+    "threshold": 0.5132235045478771,
+    "f1": 0.5720282937489217,
+    "precision": 0.5082779764946347,
+    "recall": 0.6540636507101526,
+    "accuracy": 0.7404028952646725,
+    "blur_rate": 0.341327286997471,
+    "brier": 0.18129522583929272,
+    "ece": 0.16793783907916152
+  },
+  "movie_split_test_for_comparison": {
+    "n": 54870,
+    "positive_rate": 0.25653362493165666,
+    "pr_auc": 0.5986464238801725,
+    "roc_auc": 0.790103132278659,
+    "threshold": 0.502178691311299,
+    "f1": 0.5661878044269067,
+    "precision": 0.5001089205968848,
+    "recall": 0.652387041773231,
+    "accuracy": 0.7435392746491708,
+    "blur_rate": 0.3346455257882267,
+    "brier": 0.17729429171998465,
+    "ece": 0.16624149123436482
+  },
+  "share_of_random_test_reviews_whose_movie_is_in_train": 1.0,
+  "env": {
+    "python": "3.14.6",
+    "sklearn": "1.9.0",
+    "machine": "arm64",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O"
+  }
+}

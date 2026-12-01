@@ -1,0 +1,40 @@
+# Veil — Python dependencies
+# Pinned on purpose: a reproducible environment is part of the MLOps story.
+# Install with:  pip install -r requirements.txt
+
+# --- core data / ML (weeks 2-4) ---
+numpy==2.5.2
+pandas==3.0.5
+scipy==1.18.1
+pyarrow==25.0.1         # Parquet support: fast columnar reads of the review data
+scikit-learn==1.9.0
+xgboost==3.4.1          # needs OpenMP on macOS: brew install libomp
+shap==0.52.0
+joblib==1.5.3           # saving/loading trained models
+
+# --- plotting (week 2 EDA) ---
+matplotlib==3.11.1
+seaborn==0.13.2
+
+# --- notebooks ---
+jupyterlab==4.6.3
+ipykernel==7.3.0
+
+# --- data acquisition ---
+kaggle==2.2.4
+
+# --- API (M5); the Space image installs only requirements-api.txt ---
+fastapi==0.165.0
+uvicorn==0.55.0
+pydantic==2.14.4
+httpx==0.28.1           # fastapi TestClient
+
+# --- label audit (M9) ---
+cleanlab==2.9.0
+
+# --- experiment tracking (M3, M11) ---
+mlflow==3.18.0
+
+# --- tests and lint ---
+pytest==9.2.0
+ruff==0.17.6

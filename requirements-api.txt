@@ -1,0 +1,6 @@
+# Veil API runtime dependencies (Hugging Face Space image). Pinned to the
+# versions the API tests ran against. The veil package itself needs nothing
+# beyond the standard library for scoring.
+fastapi==0.165.0
+pydantic==2.14.4
+uvicorn==0.55.0

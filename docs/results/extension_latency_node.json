@@ -1,0 +1,33 @@
+{
+  "benchmark": "extension scorer.js score() latency in node",
+  "measured_at": "2026-11-29T05:16:19.378Z",
+  "model_path": "extension/model/model.json",
+  "model_version": "lr-20261129-0e2f5844",
+  "n_features": 50000,
+  "model_file_bytes": 1577878,
+  "load_ms": {
+    "json_parse": 4.4329,
+    "create_scorer": 4.3328,
+    "total": 8.7658
+  },
+  "reviews": 100,
+  "review_chars": {
+    "median": 1269.5,
+    "max": 6110
+  },
+  "warmup_passes": 1,
+  "timed_passes": 5,
+  "samples": 500,
+  "score_ms_per_review": {
+    "median": 0.0871,
+    "p95": 0.3392,
+    "max": 0.4772,
+    "mean": 0.1132
+  },
+  "target_ms_per_review": 50,
+  "node_version": "v26.7.0",
+  "platform": "darwin-arm64",
+  "cpu": "Apple M5",
+  "golden_model_version": "lr-20261129-0e2f5844",
+  "note": "reviews from tests/golden/reviews.json"
+}

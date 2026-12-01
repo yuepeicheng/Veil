@@ -1,0 +1,68 @@
+{
+ "measured_at": "2026-11-29T06:15:11Z",
+ "browser": "Chrome/158.0.8127.37",
+ "signed_in": false,
+ "poll_interval_ms": 4,
+ "pages": [
+  {
+   "url": "https://www.imdb.com/title/tt0468569/reviews/",
+   "cards": 5,
+   "hidden_before_decision": 5,
+   "max_exposure_ms": 0.20000004768371582,
+   "never_hidden": 0,
+   "never_hidden_states": [],
+   "decided_after_appear_ms": [
+    135.4,
+    135.2,
+    135.2,
+    135.2,
+    135.2
+   ]
+  },
+  {
+   "url": "https://www.imdb.com/title/tt0110912/reviews/",
+   "cards": 5,
+   "hidden_before_decision": 5,
+   "max_exposure_ms": 0.09999990463256836,
+   "never_hidden": 0,
+   "never_hidden_states": [],
+   "decided_after_appear_ms": [
+    960.1,
+    960.1,
+    960.1,
+    960.1,
+    960.1
+   ]
+  },
+  {
+   "url": "https://www.imdb.com/title/tt1375666/reviews/",
+   "cards": 5,
+   "hidden_before_decision": 5,
+   "max_exposure_ms": 0.0,
+   "never_hidden": 0,
+   "never_hidden_states": [],
+   "decided_after_appear_ms": [
+    731.9,
+    731.8,
+    731.8,
+    731.8,
+    731.8
+   ]
+  },
+  {
+   "url": "https://www.imdb.com/title/tt0111161/reviews/",
+   "cards": 5,
+   "hidden_before_decision": 5,
+   "max_exposure_ms": 0.0,
+   "never_hidden": 0,
+   "never_hidden_states": [],
+   "decided_after_appear_ms": [
+    887.9,
+    888.1,
+    888.1,
+    888.1,
+    888.2
+   ]
+  }
+ ]
+}

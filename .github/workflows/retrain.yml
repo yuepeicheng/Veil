@@ -1,0 +1,86 @@
+name: Retrain (champion vs challenger)
+
+# Weekly, plus manual runs. The job exits early, and says why, unless the API
+# holds at least MIN_NEW new corrections. A promoted challenger is never pushed
+# to main directly: the job opens a pull request so CI and a human review it.
+#
+# Secrets (repository settings -> Secrets and variables -> Actions):
+#   VEIL_API_URL        e.g. https://<user>-veil-api.hf.space
+#   VEIL_EXPORT_TOKEN   same value as the Space's VEIL_EXPORT_TOKEN
+#   KAGGLE_USERNAME, KAGGLE_KEY   to download the training data
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"   # Mondays 06:00 UTC
+  workflow_dispatch:
+    inputs:
+      min_new:
+        description: "Minimum usable corrections needed to retrain"
+        default: "300"
+
+permissions:
+  contents: write
+  pull-requests: write
+
+env:
+  MIN_NEW: ${{ github.event.inputs.min_new || '300' }}
+
+jobs:
+  retrain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch feedback from the API
+        id: fetch
+        env:
+          VEIL_API_URL: ${{ secrets.VEIL_API_URL }}
+          VEIL_EXPORT_TOKEN: ${{ secrets.VEIL_EXPORT_TOKEN }}
+        run: |
+          if [ -z "$VEIL_API_URL" ] || [ -z "$VEIL_EXPORT_TOKEN" ]; then
+            echo "VEIL_API_URL / VEIL_EXPORT_TOKEN not configured; nothing to do."
+            echo "count=0" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          curl -fsS -H "Authorization: Bearer $VEIL_EXPORT_TOKEN" "$VEIL_API_URL/feedback/export" -o export.json
+          python3 -c "import json; d=json.load(open('export.json')); json.dump(d['rows'], open('feedback.json','w'))"
+          count=$(python3 -c "import json; print(len(json.load(open('feedback.json'))))")
+          echo "count=$count" >> "$GITHUB_OUTPUT"
+          echo "received $count corrections (minimum $MIN_NEW)"
+
+      - name: Gate
+        if: steps.fetch.outputs.count < fromJSON(env.MIN_NEW)
+        run: echo "Skipping retrain - ${{ steps.fetch.outputs.count }} corrections < $MIN_NEW."
+
+      - uses: actions/setup-python@v5
+        if: steps.fetch.outputs.count >= fromJSON(env.MIN_NEW)
+        with:
+          python-version: "3.14"
+          cache: pip
+
+      - name: Install, download data, retrain
+        if: steps.fetch.outputs.count >= fromJSON(env.MIN_NEW)
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+        run: |
+          pip install -r requirements.txt && pip install -e . --no-deps
+          python scripts/download_data.py
+          python -m veil.data
+          python -m veil.retrain --feedback feedback.json --min-new "$MIN_NEW"
+          cat docs/results/retrain_last.json
+
+      - name: Open a pull request if the challenger was promoted
+        if: steps.fetch.outputs.count >= fromJSON(env.MIN_NEW)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          result=$(python -c "import json; print(json.load(open('docs/results/retrain_last.json'))['result'])")
+          if [ "$result" != "promoted" ]; then echo "challenger $result; no PR"; exit 0; fi
+          python -m veil.export --golden
+          version=$(python -c "import json; print(json.load(open('models/champion/model.json'))['model_version'])")
+          git checkout -b "retrain/$version"
+          git add models/champion/model.json extension/model/model.json models/registry.json models/archive tests/golden docs/results/retrain_last.json
+          git -c user.name="veil-retrain" -c user.email="actions@users.noreply.github.com" commit -m "Promote $version"
+          git push origin "retrain/$version"
+          gh pr create --title "Promote $version" --body-file docs/results/retrain_last.json

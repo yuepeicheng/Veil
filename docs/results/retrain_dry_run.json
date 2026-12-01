@@ -1,0 +1,140 @@
+{
+  "at": "2026-11-29T05:33:47Z",
+  "seed": 42,
+  "n_simulated_feedback": 400,
+  "note": "simulated corrections; no real user feedback is involved",
+  "skip": {
+    "feedback": {
+      "received": 40,
+      "conflicting_texts_dropped": 0,
+      "in_exam_splits_dropped": 0,
+      "usable": 40
+    },
+    "result": "skipped"
+  },
+  "promote": {
+    "expected": "promoted",
+    "result": "promoted",
+    "decision": {
+      "promote": true,
+      "reasons": [
+        "F1 +0.0330 >= margin 0.005"
+      ],
+      "champion": {
+        "model_version": "sim-weak_champion",
+        "threshold": 0.47169608631616916,
+        "test": {
+          "n": 54870,
+          "positive_rate": 0.25653362493165666,
+          "pr_auc": 0.5381151537056621,
+          "roc_auc": 0.7564094448694411,
+          "threshold": 0.47169608631616916,
+          "f1": 0.5331796198402879,
+          "precision": 0.441223008190618,
+          "recall": 0.6735578289286729,
+          "accuracy": 0.6974302897758338,
+          "blur_rate": 0.3916165482048478,
+          "brier": 0.1934286674115938,
+          "ece": 0.18529988556706933
+        },
+        "size_bytes": 1600584,
+        "latency_ms_median": 0.24558347649872303
+      },
+      "challenger": {
+        "model_version": "sim-better-20261129-67b2d2e0",
+        "threshold": 0.502178695129497,
+        "test": {
+          "n": 54870,
+          "positive_rate": 0.25653362493165666,
+          "pr_auc": 0.598646422689342,
+          "roc_auc": 0.7901031322786591,
+          "threshold": 0.502178695129497,
+          "f1": 0.5661878044269067,
+          "precision": 0.5001089205968848,
+          "recall": 0.652387041773231,
+          "accuracy": 0.7435392746491708,
+          "blur_rate": 0.3346455257882267,
+          "brier": 0.17729429285349257,
+          "ece": 0.16624149431616686
+        },
+        "size_bytes": 1577169,
+        "latency_ms_median": 0.5567504558712244
+      }
+    }
+  },
+  "reject": {
+    "expected": "rejected",
+    "result": "rejected",
+    "decision": {
+      "promote": false,
+      "reasons": [
+        "F1 change -0.0642 < margin 0.005",
+        "PR-AUC dropped -0.0876"
+      ],
+      "champion": {
+        "model_version": "sim-strong_champion",
+        "threshold": 0.4996279410047042,
+        "test": {
+          "n": 54870,
+          "positive_rate": 0.25653362493165666,
+          "pr_auc": 0.5986782939598312,
+          "roc_auc": 0.7901272329510705,
+          "threshold": 0.4996279410047042,
+          "f1": 0.5663478047584007,
+          "precision": 0.4981661272923409,
+          "recall": 0.6561523159988634,
+          "accuracy": 0.7422270821942774,
+          "blur_rate": 0.3378895571350465,
+          "brier": 0.1772710459766257,
+          "ece": 0.16619833206318352
+        },
+        "size_bytes": 1577179,
+        "latency_ms_median": 0.6574164726771414
+      },
+      "challenger": {
+        "model_version": "sim-worse-20261129-d891f780",
+        "threshold": 0.499709009076734,
+        "test": {
+          "n": 54870,
+          "positive_rate": 0.25653362493165666,
+          "pr_auc": 0.5111252298135939,
+          "roc_auc": 0.7246766159620146,
+          "threshold": 0.499709009076734,
+          "f1": 0.5021406886530527,
+          "precision": 0.39553611576666803,
+          "recall": 0.6874111963626031,
+          "accuracy": 0.6503189356661199,
+          "blur_rate": 0.4458356114452342,
+          "brier": 0.22395286625061117,
+          "ece": 0.2368050594445667
+        },
+        "size_bytes": 1581461,
+        "latency_ms_median": 0.38493750616908073
+      }
+    }
+  },
+  "rollback": {
+    "restored": "sim-weak_champion",
+    "registry": {
+      "champion": "sim-weak_champion",
+      "history": [
+        {
+          "event": "promoted",
+          "at": "2026-11-29T05:37:05Z",
+          "from": "sim-weak_champion",
+          "to": "sim-better-20261129-67b2d2e0",
+          "reasons": [
+            "F1 +0.0330 >= margin 0.005"
+          ]
+        },
+        {
+          "event": "rollback",
+          "at": "2026-11-29T05:45:43Z",
+          "from": "sim-better-20261129-67b2d2e0",
+          "to": "sim-weak_champion"
+        }
+      ]
+    }
+  },
+  "passed": true
+}

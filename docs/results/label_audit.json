@@ -1,0 +1,93 @@
+{
+  "measured_at": "2026-11-29T05:27:02Z",
+  "method": "cleanlab find_label_issues(prune_by_noise_rate) on 5-fold movie-grouped out-of-fold LR probabilities",
+  "chosen_C": 0.5,
+  "confident_learning": {
+    "n_train": 455850,
+    "n_flagged": 96723,
+    "flagged_share": 0.2121816386969398,
+    "flagged_given_spoiler": 31680,
+    "flagged_given_not_spoiler": 65043,
+    "estimated_joint_given_by_true": [
+      [
+        0.593693100800702,
+        0.14268509378084895
+      ],
+      [
+        0.06949654491609082,
+        0.19412526050235823
+      ]
+    ],
+    "estimated_noise_rate": 0.2121816386969398,
+    "estimated_P_true_spoiler_given_label_not": 0.1937660496070639,
+    "estimated_P_true_not_given_label_spoiler": 0.2636221415970443
+  },
+  "retrain": {
+    "original": {
+      "n_train": 455850,
+      "test_original_labels": {
+        "n": 54870,
+        "positive_rate": 0.25653362493165666,
+        "pr_auc": 0.5986464315349002,
+        "roc_auc": 0.7901031340201629,
+        "threshold": 0.5021787850707089,
+        "f1": 0.5661878044269067,
+        "precision": 0.5001089205968848,
+        "recall": 0.652387041773231,
+        "accuracy": 0.7435392746491708,
+        "blur_rate": 0.3346455257882267,
+        "brier": 0.17729432203863874,
+        "ece": 0.16624157496657666
+      }
+    },
+    "cleaned": {
+      "n_train": 359127,
+      "test_original_labels": {
+        "n": 54870,
+        "positive_rate": 0.25653362493165666,
+        "pr_auc": 0.5812132257483786,
+        "roc_auc": 0.7833869284640216,
+        "threshold": 0.4688611917018744,
+        "f1": 0.5582590208468671,
+        "precision": 0.4776654876200101,
+        "recall": 0.6715686274509803,
+        "accuracy": 0.7273555677054857,
+        "blur_rate": 0.3606706761436122,
+        "brier": 0.1952599511791771,
+        "ece": 0.15131616703828205
+      }
+    }
+  },
+  "hand_review_sheets": {
+    "test_random": 200,
+    "train_flagged": 200,
+    "train_control": 100
+  },
+  "hand_review": "not yet measured (fill data/audit/audit_sheet.csv, then python -m veil.audit --score)",
+  "prune_sweep": [
+    {
+      "removed_share_of_train": 0.01,
+      "removed": 4558,
+      "test_pr_auc": 0.5990467657873271,
+      "test_f1": 0.5664196300678832
+    },
+    {
+      "removed_share_of_train": 0.02,
+      "removed": 9117,
+      "test_pr_auc": 0.5978390586801609,
+      "test_f1": 0.5655329356048957
+    },
+    {
+      "removed_share_of_train": 0.05,
+      "removed": 22792,
+      "test_pr_auc": 0.5949410410566551,
+      "test_f1": 0.5650731460709659
+    },
+    {
+      "removed_share_of_train": 0.1,
+      "removed": 45585,
+      "test_pr_auc": 0.5908199617090124,
+      "test_f1": 0.5640596422703742
+    }
+  ]
+}

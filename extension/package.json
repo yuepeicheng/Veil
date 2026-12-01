@@ -1,0 +1,9 @@
+{
+  "name": "veil-extension",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/",
+    "bench": "node bench/bench.js"
+  }
+}

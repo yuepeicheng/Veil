@@ -1,0 +1,56 @@
+name: CI
+
+# Every push and pull request: lint, Python tests (including Python-side parity
+# against the golden files), JS tests (including the JS parity test), and a
+# build of the extension zip. Tests that need the 950 MB dataset skip here.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+          cache: pip
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install -e . --no-deps
+      - name: Lint
+        run: ruff check .
+      - name: Tests
+        run: pytest -q
+      - name: Drift report (golden reviews vs a deliberately shifted copy)
+        run: python -m veil.drift --demo && cat docs/results/drift_report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: drift-report
+          path: docs/results/drift_report.json
+
+  extension:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "26"
+      - name: Syntax check
+        run: for f in $(git ls-files 'extension/*.js'); do node --check "$f"; done
+      - name: Unit and parity tests
+        run: node --test extension/tests/
+      - name: Latency benchmark (node)
+        run: node extension/bench/bench.js > /dev/null && cat docs/results/extension_latency_node.json
+      - name: Build extension zip
+        run: bash scripts/build_extension.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: veil-extension
+          path: dist/veil-extension.zip
